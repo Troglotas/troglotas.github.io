@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Colegio Santa María del Valle</title>
+
+  <style>
+
+    :root {
+      --rojo-colegio: #C8102E;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #ffffff;
+    }
+
+    /* ---------------- HEADER ---------------- */
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px;
+    }
+
+    header ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    header a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    /* ---------------- APPS MENU ---------------- */
+
+    .apps-wrapper {
+      position: relative;
+    }
+
+    .apps-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 6px);
+      grid-template-rows: repeat(3, 6px);
+      gap: 4px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .apps-icon span {
+      width: 6px;
+      height: 6px;
+      background: #5f6368;
+      border-radius: 50%;
+    }
+
+    .apps-icon:hover {
+      background: #f1f3f4;
+    }
+
+    .apps-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background: white;
+      width: 360px;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      z-index: 200;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #202124;
+      padding: 10px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .app-item:hover {
+      background: #f1f3f4;
+    }
+
+    .app-item img {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+    }
+
+    /* ---------------- LOGO + BUSCADOR ---------------- */
+
+    .logo-buscador {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 80px;
+    }
+
+    .logo-colegio {
+      height: 120px;
+      width: auto;
+    }
+
+    /* ---------------- BUSCADOR ---------------- */
+
+    .search-box {
+      position: relative;
+      width: 500px;
+      transition: width 0.3s ease;
+    }
+
+    .search-box:hover {
+      width: 550px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 45px;
+      font-size: 16px;
+      border: 1px solid #dfe1e5;
+      border-radius: 24px;
+      outline: none;
+      box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 1px 8px rgba(200,16,46,0.5);
+    }
+
+    .search-box i {
+      position: absolute;
+      top: 12px;
+      color: #9aa0a6;
+    }
+
+    .search-box .fa-search {
+      left: 15px;
+    }
+
+    .search-box .mic {
+      right: 15px;
+      cursor: pointer;
+    }
+
+    /* ---------------- SUGERENCIAS ---------------- */
+
+    .sugerencias {
+      width: 500px;
+      background: white;
+      border-radius: 10px;
+      margin-top: 5px;
+      padding: 0;
+      list-style: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .sugerencias li {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .sugerencias li:hover {
+      background: #f1f3f4;
+    }
+
+    /* ---------------- BOTONES ---------------- */
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #f8f9fa;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+
+    footer {
+      background: #f2f2f2;
+      padding: 10px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ---------------- HEADER ---------------- -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="https://mail.google.com">Gmail</a></li>
+        <li><a href="https://images.google.com">Imágenes</a></li>
+
+        <!-- ICONO DE APPS -->
+        <li>
+          <div class="apps-wrapper">
+            <div class="apps-icon" onclick="toggleApps()">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+
+            <!-- MENÚ DE APPS -->
+            <div id="apps-menu" class="apps-menu">
+              <div class="app-grid">
+
+                <!-- APPS GOOGLE -->
+                <a href="https://www.google.com/maps" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/maps_48dp.png">
+                  <span>Maps</span>
+                </a>
+
+                <a href="https://www.youtube.com" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/youtube_48dp.png">
+                  <span>YouTube</span>
+                </a>
+
+                <a href="https://mail.google.com" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/gmail_48dp.png">
+                  <span>Gmail</span>
+                </a>
+
+                <a href="https://drive.google.com" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/drive_48dp.png">
+                  <span>Drive</span>
+                </a>
+
+                <a href="https://photos.google.com" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/photos_48dp.png">
+                  <span>Fotos</span>
+                </a>
+
+                <a href="https://calendar.google.com" class="app-item">
+                  <img src="https://www.gstatic.com/images/branding/product/1x/calendar_48dp.png">
+                  <span>Calendar</span>
+                </a>
+
+                <!-- EDUCAmos -->
+                <a href="https://www.educamos.com" class="app-item">
+                  <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+                  <span>Educamos</span>
+                </a>
+
+                <!-- OUTLOOK -->
+                <a href="https://outlook.live.com" class="app-item">
+                  <img src="https://cdn-icons-png.flaticon.com/512/732/732223.png">
+                  <span>Outlook</span>
+                </a>
+
+                <!-- NUEVA APP: WEB DEL COLEGIO -->
+                <a href="https://valle.fesofiabarat.es/2014/12/nuestro-colegio/" class="app-item">
+                  <img src="logo.png">
+                  <span>Web</span>
+                </a>
+
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li><button onclick="toggleDarkMode()">🌙</button></li>
+
+        <li><a href="https://accounts.google.com">Iniciar sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ---------------- MAIN ---------------- -->
+  <main>
+
+    <!-- LOGO + BUSCADOR -->
+    <div class="logo-buscador">
+
+      <!-- LOGO DEL COLEGIO -->
+      <img src="logo.png" class="logo-colegio" alt="Logo Colegio Santa María del Valle">
+
+      <!-- BUSCADOR -->
+      <div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input id="search-input" type="text" placeholder="Buscar en Santa María del Valle" oninput="mostrarSugerencias()">
+          <i class="fas fa-microphone mic"></i>
+        </div>
+
+        <ul id="sugerencias" class="sugerencias"></ul>
+      </div>
+
+    </div>
+
+    <div class="buttons">
+      <button onclick="buscar()">Buscar</button>
+      <button onclick="suerte()">Voy con suerte</button>
+    </div>
+
+  </main>
+
+  <!-- ---------------- FOOTER ---------------- -->
+  <footer>
+    <p>España</p>
+    <ul>
+      <li><a href="#">Publicidad</a></li>
+      <li><a href="#">Negocios</a></li>
+      <li><a href="#">Privacidad</a></li>
+      <li><a href="#">Condiciones</a></li>
+    </ul>
+  </footer>
+
+  <!-- ---------------- SCRIPTS ---------------- -->
+  <script>
+
+    /* AUTOCOMPLETADO */
+    const sugerenciasLista = [
+      "horario del colegio",
+      "aula virtual",
+      "educamos",
+      "noticias del colegio",
+      "calendario escolar",
+      "cómo hacer una web"
+    ];
+
+    function buscar() {
+      const q = document.getElementById("search-input").value;
+      window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+    }
+
+    function suerte() {
+      const q = document.getElementById("search-input").value;
+      window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q)}&btnI=1`;
+    }
+
+    function mostrarSugerencias() {
+      const input = document.getElementById("search-input").value.toLowerCase();
+      const lista = document.getElementById("sugerencias");
+
+      lista.innerHTML = "";
+
+      if (input === "") {
+        lista.style.display = "none";
+        return;
+      }
+
+      const filtradas = sugerenciasLista.filter(s => s.toLowerCase().includes(input));
+
+      filtradas.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        li.onclick = () => {
+          document.getElementById("search-input").value = s;
+          lista.style.display = "none";
+        };
+        lista.appendChild(li);
+      });
+
+      lista.style.display = filtradas.length ? "block" : "none";
+    }
+
+    /* MENÚ DE APPS */
+    function toggleApps() {
+      const menu = document.getElementById("apps-menu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    document.addEventListener("click", function(e) {
+      const menu = document.getElementById("apps-menu");
+      const icon = document.querySelector(".apps-icon");
+
+      if (!menu.contains(e.target) && !icon.contains(e.target)) {
+        menu.style.display = "none";
+      }
+    });
+
+    /* MODO OSCURO */
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+
+  </script>
+
+</body>
+</html>
